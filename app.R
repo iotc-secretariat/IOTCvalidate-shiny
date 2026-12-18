@@ -18,6 +18,14 @@ publish_report <- function(session, dir) {
   urls <- vapply(pages, function(page) {
     session$registerDataObj(page, file.path(dir,page), report_response)
   }, character(1))
+  # Shiny resolves dataobj/<name>/index.html using <name> as the key.
+  # Register only generated evidence pages, never a request-supplied path.
+  folders <- list.dirs(dir, full.names=FALSE, recursive=FALSE)
+  for (folder in folders) {
+    index <- file.path(dir, folder, "index.html")
+    if (file.exists(index))
+      session$registerDataObj(folder, index, report_response)
+  }
   unname(urls[1])
 }
 
@@ -128,7 +136,7 @@ server <- function(input,output,session) {
   })
   output$bundle <- downloadHandler("3DA-report.zip",function(file){
     dir <- req(state())$dir
-    zip::zipr(file,list.files(dir,full.names=TRUE))
+    zip::zipr(file, list.files(dir, recursive=TRUE), root=dir, mode="mirror")
   })
 }
 shinyApp(ui,server)
