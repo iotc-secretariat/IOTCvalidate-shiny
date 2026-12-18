@@ -1,0 +1,8 @@
+body{color:#173956;background:#f4f7fa;font:16px/1.55 Arial,sans-serif}
+header,footer{background:white;display:flex;align-items:center;gap:20px;padding:16px 6%;margin:0 -15px;border-bottom:4px solid #137ba8}
+main{max-width:1240px;margin:5vh auto;padding:3vw;background:white;border:1px solid #dbe5ec}
+h1,h2{font-weight:600;margin:18px 0}h3{margin-top:0}
+.choices{display:flex;gap:20px;flex-wrap:wrap;margin:36px 0}
+.choices button{flex:1;min-width:210px;padding:38px;font:bold 20px monospace;letter-spacing:2px}
+.btn-primary{background:#08689b;border:0;padding:10px 22px}.well{background:#eff5f8;border:0;box-shadow:none}
+footer{font-size:13px;border:0;color:#526776} .shiny-download-link{margin-bottom:18px}

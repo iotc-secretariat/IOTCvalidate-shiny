@@ -1,0 +1,10 @@
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+*.xlsx
+*.xls
+*.csv
+*.zip
+output/
+rsconnect/
